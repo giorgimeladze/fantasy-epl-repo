@@ -19,6 +19,9 @@ concurrency:
 jobs:
   check:
     uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+      pull-requests: read # ci.yml's gitleaks job asks for it
 
   deploy:
     name: Deploy to production
